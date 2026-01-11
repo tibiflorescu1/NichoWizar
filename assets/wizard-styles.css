@@ -1,0 +1,94 @@
+/* 
+ * NICHO GRAPHICS - CSS Scoped for WordPress
+ */
+
+.nicho-wizard-wrapper {
+    all: initial; /* Resetează proprietățile moștenite de la tema WP */
+    display: block;
+    background-color: #09090b;
+    color: #f4f4f5;
+    min-height: 800px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2rem;
+    margin: 3rem 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+}
+
+.nicho-wizard-wrapper * {
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* Stiluri Utilitare */
+.nicho-wizard-wrapper .gradient-purple {
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%) !important;
+}
+
+.nicho-wizard-wrapper .glass-card {
+    background: rgba(24, 24, 27, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(63, 63, 70, 0.3) !important;
+}
+
+.nicho-wizard-wrapper .purple-glow {
+    box-shadow: 0 10px 40px rgba(124, 58, 237, 0.15) !important;
+}
+
+/* Custom Scrollbar */
+.nicho-wizard-wrapper ::-webkit-scrollbar {
+    width: 6px;
+}
+.nicho-wizard-wrapper ::-webkit-scrollbar-track {
+    background: #09090b;
+}
+.nicho-wizard-wrapper ::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 10px;
+}
+.nicho-wizard-wrapper ::-webkit-scrollbar-thumb:hover {
+    background: #7c3aed;
+}
+
+/* Animatii */
+@keyframes fadeInWizard {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.nicho-wizard-wrapper .animate-fadeIn {
+    animation: fadeInWizard 0.5s ease forwards !important;
+}
+
+.nicho-wizard-wrapper .no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.nicho-wizard-wrapper .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Corecții pentru elemente UI din App.tsx */
+.nicho-wizard-wrapper button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+.nicho-wizard-wrapper input, 
+.nicho-wizard-wrapper textarea {
+    color: #fff !important;
+    background-color: #000 !important;
+}
+
+/* Forțăm Tailwind să ignore stilurile de bază ale temei în interiorul containerului */
+.nicho-wizard-wrapper img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
